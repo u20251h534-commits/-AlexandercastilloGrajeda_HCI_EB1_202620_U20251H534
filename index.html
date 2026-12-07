@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTMS - Gerencia de Transporte y Movilidad Sostenible</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <button type="button" id="btnHomeLogo" class="logo-btn" aria-label="Volver al inicio de GTMS">
+        <span class="logo-badge">GTMS</span>
+        <span class="logo-subtitle">Movilidad Sostenible</span>
+      </button>
+      <span id="activeModeBadge" class="mode-indicator">Modo: Inicio</span>
+    </div>
+
+    <div class="header-right">
+      <div class="a11y-controls" role="group" aria-label="Opciones de accesibilidad">
+        <button type="button" id="btnFontDown" class="btn-icon" title="Reducir tamaño de letra" aria-label="Reducir tamaño de letra">A-</button>
+        <button type="button" id="btnFontUp" class="btn-icon" title="Aumentar tamaño de letra" aria-label="Aumentar tamaño de letra">A+</button>
+        <button type="button" id="btnContrast" class="btn-icon" title="Alternar alto contraste" aria-label="Alternar alto contraste">Contraste</button>
+      </div>
+
+      <span id="sessionBadge" class="session-pill">Acceso libre sin sesión</span>
+
+      <div class="ai-wrapper">
+        <button type="button" id="btnToggleAI" class="ai-trigger-btn" aria-expanded="false" aria-controls="aiChatPanel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
+            <circle cx="9" cy="14" r="1.5"/>
+            <circle cx="15" cy="14" r="1.5"/>
+          </svg>
+          <span>Asistente IA</span>
+        </button>
+
+        <aside id="aiChatPanel" class="ai-panel hidden" aria-label="Asistente virtual inteligente GTMS">
+          <div class="ai-panel-header">
+            <div>
+              <strong>Asistente Virtual GTMS</strong>
+              <small id="aiContextLabel">Contexto: Inicio</small>
+            </div>
+            <button type="button" id="btnCloseAI" class="ai-close" aria-label="Cerrar chat IA">×</button>
+          </div>
+          <div id="aiMessages" class="ai-messages" aria-live="polite">
+            <div class="msg msg-bot">
+              Hola, soy el asistente de movilidad GTMS. Selecciona tu perfil o pregúntame sobre rutas, horarios, ciclovías seguras o navegación peatonal.
+            </div>
+          </div>
+          <div class="ai-quick-actions" id="aiQuickActions">
+            <button type="button" data-q="¿Necesito iniciar sesión?">¿Sin sesión?</button>
+            <button type="button" data-q="¿Cómo paso de peatón a bus?">Peatón a Bus</button>
+            <button type="button" data-q="¿Cómo reporto una ciclovía segura?">Ruta Segura</button>
+          </div>
+          <form id="aiForm" class="ai-form">
+            <label for="aiInput" class="sr-only">Escribe tu consulta</label>
+            <input type="text" id="aiInput" placeholder="Escribe tu duda de movilidad..." autocomplete="off" required>
+            <button type="submit" class="btn-primary btn-sm">Enviar</button>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sub-nav" aria-label="Cambio rápido de segmento">
+    <button type="button" class="nav-pill active" data-target="home">Inicio</button>
+    <button type="button" class="nav-pill" data-target="publico">1. Transporte Público</button>
+    <button type="button" class="nav-pill" data-target="ciclista">2. Ciclista</button>
+    <button type="button" class="nav-pill" data-target="peaton">3. Persona de a Pie</button>
+  </nav>
+
+  <main class="main-container">
+    <section id="view-home" class="view-section active" aria-labelledby="homeTitle">
+      <div class="hero-box">
+        <h1 id="homeTitle">Sistema de Gerencia de Transporte y Movilidad Sostenible</h1>
+        <p>Elige tu modo de desplazamiento para acceder a herramientas diseñadas a tu medida. Ciudadanos de transporte público y peatones operan sin registro.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="segment-card">
+          <div class="card-img-wrap">
+            <svg viewBox="0 0 320 150" role="img" aria-label="Ilustración de transporte público sostenible">
+              <rect width="320" height="150" fill="#EFF6FF"/>
+              <rect x="20" y="118" width="280" height="10" rx="5" fill="#B0C4DE"/>
+              <rect x="75" y="34" width="170" height="82" rx="14" fill="#1E3A8A"/>
+              <rect x="90" y="48" width="42" height="32" rx="5" fill="#FFFFFF"/>
+              <rect x="139" y="48" width="42" height="32" rx="5" fill="#FFFFFF"/>
+              <rect x="188" y="48" width="42" height="32" rx="5" fill="#FFFFFF"/>
+              <rect x="75" y="88" width="170" height="8" fill="#B0C4DE"/>
+              <circle cx="112" cy="116" r="14" fill="#0F172A"/>
+              <circle cx="112" cy="116" r="6" fill="#B0C4DE"/>
+              <circle cx="208" cy="116" r="14" fill="#0F172A"/>
+              <circle cx="208" cy="116" r="6" fill="#B0C4DE"/>
+              <rect x="135" y="24" width="50" height="10" rx="4" fill="#2563EB"/>
+            </svg>
+            <span class="access-tag">Sin inicio de sesión</span>
+          </div>
+          <div class="card-body">
+            <h2>Ciudadano de Transporte Público</h2>
+            <p>Consulta rutas integradas, horarios en tiempo real, tu parada más cercana y registra tu viaje fácilmente.</p>
+            <button type="button" class="btn-primary btn-block select-segment-btn" data-segment="publico">
+              Entrar como Ciudadano T.P.
+            </button>
+          </div>
+        </article>
+
+        <article class="segment-card">
+          <div class="card-img-wrap">
+            <svg viewBox="0 0 320 150" role="img" aria-label="Ilustración de ciclista en ciclovía segura">
+              <rect width="320" height="150" fill="#EFF6FF"/>
+              <rect x="20" y="120" width="280" height="10" rx="5" fill="#B0C4DE"/>
+              <circle cx="105" cy="96" r="24" fill="none" stroke="#1E3A8A" stroke-width="6"/>
+              <circle cx="215" cy="96" r="24" fill="none" stroke="#1E3A8A" stroke-width="6"/>
+              <path d="M105 96 L145 58 L192 58 L215 96 M145 58 L160 96 L105 96 M192 58 L184 42 L202 42" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="152" cy="30" r="10" fill="#1E3A8A"/>
+              <path d="M235 45 L255 38 L255 52 Z" fill="#F59E0B"/>
+            </svg>
+            <span class="access-tag tag-blue">Seguridad y Ruta Activa</span>
+          </div>
+          <div class="card-body">
+            <h2>Ciclista</h2>
+            <p>Valida rutas seguras en vivo, abre tu ubicación en Google Maps, activa linterna nocturna protegida y botón SOS.</p>
+            <button type="button" class="btn-primary btn-block select-segment-btn" data-segment="ciclista">
+              Entrar como Ciclista
+            </button>
+          </div>
+        </article>
+
+        <article class="segment-card">
+          <div class="card-img-wrap">
+            <svg viewBox="0 0 320 150" role="img" aria-label="Ilustración de persona de a pie con guía auditiva">
+              <rect width="320" height="150" fill="#EFF6FF"/>
+              <rect x="20" y="122" width="280" height="8" rx="4" fill="#B0C4DE"/>
+              <circle cx="155" cy="34" r="12" fill="#1E3A8A"/>
+              <path d="M155 48 L155 86 M155 58 L134 76 M155 58 L178 72 M155 86 L138 120 M155 86 L174 120" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round"/>
+              <path d="M180 28 Q192 36 180 44" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+              <path d="M188 22 Q205 36 188 50" fill="none" stroke="#B0C4DE" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="access-tag">Sin inicio de sesión</span>
+          </div>
+          <div class="card-body">
+            <h2>Persona de a Pie</h2>
+            <p>Ubícate en el mapa peatonal, escucha indicaciones paso a paso en modo audio o cambia a transporte público con un clic.</p>
+            <button type="button" class="btn-primary btn-block select-segment-btn" data-segment="peaton">
+              Entrar como Persona de a Pie
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-publico" class="view-section" aria-labelledby="tpTitle">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Acceso Libre · Sin Inicio de Sesión Requerido</span>
+          <h1 id="tpTitle">Interfaz: Ciudadano de Transporte Público</h1>
+        </div>
+        <button type="button" class="btn-outline back-home-btn">Volver al inicio</button>
+      </div>
+
+      <div id="transferBanner" class="info-banner hidden" role="status"></div>
+
+      <div class="action-bar" role="group" aria-label="Herramientas de transporte público">
+        <button type="button" id="btnTpRuta" class="tool-btn active" data-panel="tp-panel-ruta">
+          <span class="tool-step">1</span>
+          <span>Ruta</span>
+        </button>
+        <button type="button" id="btnTpHorario" class="tool-btn" data-panel="tp-panel-horario">
+          <span class="tool-step">2</span>
+          <span>Horario</span>
+        </button>
+        <button type="button" id="btnTpUbicacion" class="tool-btn" data-panel="tp-panel-ubicacion">
+          <span class="tool-step">3</span>
+          <span>Ubicación del Usuario</span>
+        </button>
+      </div>
+
+      <div id="tpLoader" class="loader-box hidden" role="status" aria-live="polite">
+        <span class="spinner"></span>
+        <span id="tpLoaderText">Consultando información en tiempo real...</span>
+      </div>
+
+      <div class="tp-panels">
+        <div id="tp-panel-ruta" class="panel-card active">
+          <h3>Planificador de Ruta Sostenible</h3>
+          <div class="form-row">
+            <div class="field-group">
+              <label for="tpOrigen">Paradero de origen</label>
+              <input type="text" id="tpOrigen" value="Estación Central GTMS" placeholder="Ej. Av. Principal 120">
+            </div>
+            <div class="field-group">
+              <label for="tpDestino">Destino</label>
+              <input type="text" id="tpDestino" value="Parque Tecnológico Norte" placeholder="Ingresa tu destino">
+            </div>
+            <div class="field-group field-action">
+              <button type="button" id="btnCalcularRutaTp" class="btn-primary">Buscar Ruta</button>
+            </div>
+          </div>
+          <div id="tpRutaResultado" class="result-box">
+            <strong>Línea Azul Eléctrica (E-104)</strong> — Tiempo estimado: <strong>22 min</strong> · 6 paradas · Emisión: 0 g CO₂.
+          </div>
+        </div>
+
+        <div id="tp-panel-horario" class="panel-card hidden">
+          <h3>Horarios y Frecuencia de Unidades</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Línea</th>
+                  <th>Próxima Salida</th>
+                  <th>Siguiente</th>
+                  <th>Ocupación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>E-104 Troncal Azul</strong></td>
+                  <td>En 4 min (12:51)</td>
+                  <td>13:03</td>
+                  <td><span class="pill-ok">Baja (Asientos libres)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>C-202 Alimentador Sur</strong></td>
+                  <td>En 9 min (12:56)</td>
+                  <td>13:11</td>
+                  <td><span class="pill-mid">Media</span></td>
+                </tr>
+                <tr>
+                  <td><strong>M-05 Metro Ligero</strong></td>
+                  <td>En 2 min (12:49)</td>
+                  <td>12:57</td>
+                  <td><span class="pill-ok">Baja</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tp-panel-ubicacion" class="panel-card hidden">
+          <h3>Ubicación Actual del Usuario</h3>
+          <p id="tpCoordsText">Coordenadas detectadas: <strong>-12.0464, -77.0428</strong> (Paradero cercano: Estación Central a 120 m).</p>
+          <div class="map-frame">
+            <div class="map-visual">
+              <div class="map-grid"></div>
+              <div class="map-road-h"></div>
+              <div class="map-road-v"></div>
+              <div class="map-pin pin-user" title="Tu ubicación actual">Tú estás aquí</div>
+              <div class="map-pin pin-stop" title="Paradero más cercano">Paradero E-104 (120m)</div>
+            </div>
+          </div>
+          <button type="button" id="btnActualizarGpsTp" class="btn-secondary">Actualizar GPS</button>
+        </div>
+      </div>
+
+      <div class="panel-card form-card">
+        <h3>Registro de Datos Personales y Confirmación de Viaje</h3>
+        <p class="helper-text">Completa tus datos para emitir tu pase digital de abordaje sostenible.</p>
+
+        <form id="tpPersonalForm" novalidate>
+          <div class="form-grid-3">
+            <div class="field-group">
+              <label for="tpNombre">Nombre completo *</label>
+              <input type="text" id="tpNombre" required placeholder="Ej. María Fernanda López">
+              <small class="error-msg" id="errNombre"></small>
+            </div>
+            <div class="field-group">
+              <label for="tpDocumento">Documento de identidad *</label>
+              <input type="text" id="tpDocumento" required placeholder="Ej. 74859612">
+              <small class="error-msg" id="errDocumento"></small>
+            </div>
+            <div class="field-group">
+              <label for="tpTelefono">Teléfono de contacto *</label>
+              <input type="tel" id="tpTelefono" required placeholder="Ej. 987654321">
+              <small class="error-msg" id="errTelefono"></small>
+            </div>
+          </div>
+
+          <div class="form-actions-bar">
+            <button type="submit" id="btnTpConfirmar" class="btn-primary">Confirmar</button>
+            <button type="button" id="btnTpVolver" class="btn-secondary">Volver</button>
+            <button type="button" id="btnTpAnular" class="btn-danger-outline">Anular</button>
+          </div>
+        </form>
+
+        <div id="tpConfirmFeedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="view-ciclista" class="view-section" aria-labelledby="ciclistaTitle">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Movilidad Activa · Telemetría y Seguridad</span>
+          <h1 id="ciclistaTitle">Interfaz: Ciclista</h1>
+        </div>
+        <div class="header-actions-inline">
+          <button type="button" id="btnSosCiclista" class="btn-sos">
+            EMERGENCIA SOS
+          </button>
+          <button type="button" class="btn-outline back-home-btn">Volver al inicio</button>
+        </div>
+      </div>
+
+      <div id="sosAlertBox" class="sos-banner hidden" role="alert">
+        <div>
+          <strong>LLAMADA DE EMERGENCIA EN CURSO (Línea 105 / Central GTMS)</strong>
+          <p id="sosDetails">Compartiendo ubicación GPS en tiempo real (-12.0464, -77.0428) con unidades de auxilio vial.</p>
+        </div>
+        <button type="button" id="btnCancelarSos" class="btn-outline-light">Finalizar alerta</button>
+      </div>
+
+      <div class="ciclista-grid">
+        <div class="panel-card">
+          <h3>Añadir Ruta Segura (Ubicación en Vivo)</h3>
+          <p class="helper-text">Comparte tu recorrido en vivo y califica el tramo según tu experiencia para alertar a otros ciclistas.</p>
+
+          <div class="live-status-row">
+            <span id="liveTrackIndicator" class="status-dot off">Ubicación en vivo: Detenida</span>
+            <button type="button" id="btnToggleLiveTrack" class="btn-secondary btn-sm">Iniciar recorrido en vivo</button>
+          </div>
+
+          <div class="field-group">
+            <label for="ciclistaTramo">Nombre del tramo recorrido</label>
+            <input type="text" id="ciclistaTramo" value="Ciclovía Av. Arequipa - Tramo 4" placeholder="Ej. Ciclovía Parque Central">
+          </div>
+
+          <div class="field-group">
+            <label for="ciclistaComentario">Comentario sobre el estado de la vía *</label>
+            <textarea id="ciclistaComentario" rows="2" placeholder="Describe iluminación, señalización, tráfico o estado del asfalto..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="ciclistaEvaluacion">Dictamen del tramo</label>
+            <select id="ciclistaEvaluacion">
+              <option value="segura">Ruta Segura (Buena iluminación y carril libre)</option>
+              <option value="no-segura">Ruta No Segura (Obstáculos, poca luz o tráfico invadiendo)</option>
+            </select>
+          </div>
+
+          <button type="button" id="btnGuardarRutaSegura" class="btn-primary btn-block">Guardar y Publicar Dictamen</button>
+
+          <ul id="listaRutasSeguras" class="route-feed" aria-label="Historial de rutas evaluadas">
+            <li class="feed-item safe">
+              <strong>Ciclovía Malecón Verde</strong> · <span class="badge-safe">SEGURA</span>
+              <p>"Carril segregado y bien iluminado en todo el borde."</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel-card">
+          <h3>Mapa en Tiempo Real (Google Maps)</h3>
+          <p class="helper-text">Haz clic sobre el mapa interactivo para abrir tu ubicación exacta en Google Maps.</p>
+
+          <button type="button" id="btnOpenGoogleMaps" class="interactive-map-btn" aria-label="Abrir ubicación actual en tiempo real en Google Maps">
+            <div class="map-visual map-ciclista">
+              <div class="map-grid"></div>
+              <div class="bike-lane"></div>
+              <div class="map-pin pin-bike">Ciclista en Vivo · Clic para Google Maps</div>
+            </div>
+          </button>
+
+          <div class="tools-split">
+            <div class="sub-card">
+              <h4>Linterna Nocturna</h4>
+              <p id="flashlightStatus">Estado: <strong>Apagada</strong></p>
+              <button type="button" id="btnLinterna" class="btn-secondary btn-block">Encender Linterna</button>
+            </div>
+
+            <div class="sub-card">
+              <h4>Costo de Exploración</h4>
+              <p id="costoText">Tramo 6.5 km · Tarifa eco: <strong>S/ 1.50</strong> (Bono verde -50%)</p>
+              <button type="button" id="btnCalcularCosto" class="btn-secondary btn-block">Ver Desglose de Costo</button>
+            </div>
+          </div>
+
+          <div id="costoDetalleBox" class="result-box hidden">
+            <strong>Desglose de Exploración Ciclista:</strong>
+            <ul>
+              <li>Uso de infraestructura y telemetría: S/ 2.00</li>
+              <li>Subsidio movilidad cero emisiones: -S/ 0.50</li>
+              <li><strong>Total estimado: S/ 1.50</strong> (Ahorro vs. auto: S/ 8.40)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header-inline">
+          <h3>Modo Horario y Ruta Ciclista Recomendada</h3>
+          <button type="button" id="btnToggleModoCiclista" class="btn-primary btn-sm">Actualizar Horario y Ruta</button>
+        </div>
+        <div id="ciclistaHorarioRutaBox" class="schedule-grid">
+          <div class="schedule-item">
+            <span class="label">Franja Horaria Óptima</span>
+            <strong>18:00 - 20:30 (Onda Verde Activa)</strong>
+          </div>
+          <div class="schedule-item">
+            <span class="label">Ruta Asignada</span>
+            <strong>Corredor Azul-Bici Norte (8.2 km · 26 min)</strong>
+          </div>
+          <div class="schedule-item">
+            <span class="label">Estaciones de Apoyo</span>
+            <strong>3 puntos con inflador y vigilancia GTMS</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-peaton" class="view-section" aria-labelledby="peatonTitle">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Acceso Libre · Sin Inicio de Sesión Requerido</span>
+          <h1 id="peatonTitle">Interfaz: Persona de a Pie</h1>
+        </div>
+        <button type="button" class="btn-outline back-home-btn">Volver al inicio</button>
+      </div>
+
+      <div class="intermodal-card">
+        <div>
+          <strong>¿Tu destino está lejos o prefieres combinar con bus?</strong>
+          <p>Conviértete al instante en Ciudadano de Transporte Público conservando tu destino.</p>
+        </div>
+        <button type="button" id="btnConvertirATp" class="btn-primary">
+          Convertirme a Ciudadano T.P.
+        </button>
+      </div>
+
+      <div class="peaton-grid">
+        <div class="panel-card">
+          <h3>Guía Peatonal y Modo Audio</h3>
+          <p class="helper-text">Ingresa tu destino y activa la narración por voz para caminar sin mirar la pantalla.</p>
+
+          <div class="field-group">
+            <label for="peatonDestino">Dirección de destino *</label>
+            <input type="text" id="peatonDestino" placeholder="Ej. Plaza Mayor / Biblioteca Municipal" value="Biblioteca Municipal Central">
+          </div>
+
+          <div class="audio-controls">
+            <button type="button" id="btnModoAudio" class="btn-primary">
+              Activar Modo Audio (Narrar Dirección)
+            </button>
+            <button type="button" id="btnDetenerAudio" class="btn-secondary">
+              Detener Voz
+            </button>
+          </div>
+
+          <div id="audioTranscriptBox" class="audio-box" aria-live="polite">
+            <span class="audio-badge">Narrador de Voz Listo</span>
+            <p id="audioTranscriptText">Presiona "Activar Modo Audio" para escuchar las indicaciones paso a paso hacia tu destino.</p>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Mapa de Ubicación Peatonal</h3>
+          <p class="helper-text">Visualización de cruces seguros, veredas accesibles y paraderos cercanos.</p>
+          <div class="map-frame">
+            <div class="map-visual map-peaton">
+              <div class="map-grid"></div>
+              <div class="crosswalk"></div>
+              <div class="walk-path"></div>
+              <div class="map-pin pin-user">Tu ubicación peatonal</div>
+              <div class="map-pin pin-dest" id="peatonMapDestLabel">Destino: Biblioteca Municipal</div>
+            </div>
+          </div>
+          <div class="walk-metrics">
+            <span>Distancia: <strong>650 m</strong></span>
+            <span>Tiempo a pie: <strong>8 min</strong></span>
+            <span>Ruta accesible: <strong>100% rampas</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="flashlightOverlay" class="flashlight-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="flashModalTitle">
+    <div class="flash-dialog">
+      <h2 id="flashModalTitle">Linterna Nocturna Activa</h2>
+      <p>Iluminación máxima activa para visibilidad en ruta nocturna. Por seguridad, requiere confirmación para apagarse.</p>
+      <button type="button" id="btnSolicitarApagarLinterna" class="btn-primary">Apagar Linterna</button>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <h3 id="confirmModalTitle">Confirmar acción</h3>
+      <p id="confirmModalMessage">¿Estás seguro de continuar?</p>
+      <div class="modal-actions">
+        <button type="button" id="btnModalCancel" class="btn-secondary">Cancelar</button>
+        <button type="button" id="btnModalAccept" class="btn-primary">Sí, confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
